@@ -1,10 +1,26 @@
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+
+interface Experience {
+  title: string
+  year: string
+  description: string
+  skills: string[]
+}
+
+interface Project {
+  title: string
+  image?: string
+  year?: string
+  description: string
+  link?: string
+  skills: string[]
+}
 
 export default function Portfolio() {
   const [activeSection, setActiveSection] = useState('about')
   const [scrollProgress, setScrollProgress] = useState(0)
 
-  // Scroll progress tracking
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY
@@ -17,11 +33,10 @@ export default function Portfolio() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Intersection Observer for scroll spy
   useEffect(() => {
     const observerOptions = {
       root: null,
-      rootMargin: '-50% 0px -50% 0px',
+      rootMargin: '-20% 0px -20% 0px',
       threshold: 0,
     }
 
@@ -34,7 +49,6 @@ export default function Portfolio() {
     }
 
     const observer = new IntersectionObserver(observerCallback, observerOptions)
-
     const sections = document.querySelectorAll('section[id]')
     sections.forEach((section) => observer.observe(section))
 
@@ -58,7 +72,7 @@ export default function Portfolio() {
     { id: 'projects', label: 'Projects' },
   ]
 
-  const experiences = [
+  const experiences: Experience[] = [
     {
       title: 'Project Lead - P2MW Kemendikbudristek Grant',
       year: '2025',
@@ -79,7 +93,7 @@ export default function Portfolio() {
     },
   ]
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: 'Cryptohub Web Application',
       image: '/cryptohub.png',
@@ -114,38 +128,57 @@ export default function Portfolio() {
           <div>
             {/* Progress indicator */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-slate-800">
-              <div
-                className="h-full bg-teal-400 transition-all duration-300"
+              <motion.div
+                className="h-full bg-teal-400"
                 style={{ width: `${scrollProgress * 100}%` }}
               />
             </div>
 
             {/* Profile Picture */}
-            <div className="mb-8 animate-fadeIn">
+            <motion.div
+              className="mb-8"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+            >
               <img
                 src="/profil.jpeg"
                 alt="Rajif Fandi"
                 className="w-32 h-32 rounded-full border-2 border-teal-400/50 ring-2 ring-teal-400/20 object-cover"
               />
-            </div>
+            </motion.div>
 
-            <h1 className="text-5xl font-bold tracking-tight mb-2 animate-fadeIn text-slate-200">
+            <motion.h1
+              className="text-5xl font-bold tracking-tight mb-2 text-slate-200"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+            >
               Rajif Fandi
-            </h1>
-            <p className="text-lg text-slate-300 mb-1 animate-slideInLeft animation-delay-100">
-              Software Engineering Student
-            </p>
-            <p className="text-lg text-slate-300 mb-8 animate-slideInLeft animation-delay-200">
-              & UI/UX Enthusiast
-            </p>
-            <p className="text-sm text-slate-400 leading-relaxed animate-slideInLeft animation-delay-300">
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <p className="text-lg text-slate-300 mb-1">Software Engineering Student</p>
+              <p className="text-lg text-slate-300 mb-8">& UI/UX Enthusiast</p>
+            </motion.div>
+
+            <motion.p
+              className="text-sm text-slate-400 leading-relaxed"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
               Bridging technical functionality with visual aesthetics through code, design, and multimedia.
-            </p>
+            </motion.p>
 
             {/* Navigation */}
             <nav className="mt-16 space-y-4">
-              {navItems.map((item) => (
-                <button
+              {navItems.map((item, idx) => (
+                <motion.button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`block text-sm uppercase tracking-widest transition-all duration-300 pb-2 border-b-2 w-full text-left ${
@@ -153,69 +186,114 @@ export default function Portfolio() {
                       ? 'border-teal-400 text-slate-200'
                       : 'border-transparent text-slate-600 hover:text-slate-300'
                   }`}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.4 + idx * 0.1 }}
+                  whileHover={{ x: 5 }}
                 >
                   {item.label}
-                </button>
+                </motion.button>
               ))}
             </nav>
           </div>
 
           {/* Footer Socials */}
-          <div className="flex gap-4">
-            <a
+          <motion.div
+            className="flex gap-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          >
+            <motion.a
               href="https://github.com/"
               target="_blank"
               rel="noreferrer"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="GitHub"
+              whileHover={{ scale: 1.2, rotate: 15 }}
+              whileTap={{ scale: 0.9 }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="mailto:rajiffandi842@gmail.com"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="Email"
+              whileHover={{ scale: 1.2, rotate: -15 }}
+              whileTap={{ scale: 0.9 }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="https://www.instagram.com/rj.fandi/"
               target="_blank"
               rel="noreferrer"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="Instagram"
+              whileHover={{ scale: 1.2, rotate: 15 }}
+              whileTap={{ scale: 0.9 }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
 
         {/* Scrollable Right Content */}
         <div className="overflow-y-auto">
           <div className="px-12 py-20 space-y-32 max-w-3xl">
             {/* About Section */}
-            <section id="about" className="space-y-6 animate-fadeIn">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-200">About</h2>
-              <div className="space-y-4 text-slate-400 leading-relaxed">
+            <section id="about" className="space-y-6">
+              <motion.h2
+                className="text-3xl font-bold tracking-tight text-slate-200"
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                About
+              </motion.h2>
+              <motion.div
+                className="space-y-4 text-slate-400 leading-relaxed"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true }}
+              >
                 <p>
                   I&apos;m a Software Engineering Technology student at Politeknik Wilmar Bisnis Indonesia with a strong passion for web and mobile development, UI/UX design, and multimedia production. My journey has been driven by the desire to create solutions that are not only technically robust but also highly user-centric.
                 </p>
                 <p>
                   I believe that great software comes from understanding both the technical foundations and the human experience. Whether it&apos;s crafting intuitive interfaces or optimizing backend systems, I&apos;m committed to delivering excellence in every aspect of development.
                 </p>
-              </div>
+              </motion.div>
             </section>
 
             {/* Experience Section */}
-            <section id="experience" className="space-y-8 animate-fadeIn">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-200">Experience</h2>
+            <section id="experience" className="space-y-8">
+              <motion.h2
+                className="text-3xl font-bold tracking-tight text-slate-200"
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                Experience
+              </motion.h2>
               <div className="space-y-12">
                 {experiences.map((exp, idx) => (
-                  <div
+                  <motion.div
                     key={idx}
-                    className="group border-l-2 border-slate-700/50 pl-6 hover:border-teal-400 transition-colors duration-300 relative"
+                    className="group border-l-2 border-slate-700/50 pl-6 hover:border-teal-400 transition-colors duration-300 relative cursor-pointer"
+                    initial={{ opacity: 0, x: -40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: idx * 0.1 }}
+                    whileHover={{ x: 10 }}
+                    viewport={{ once: true }}
                   >
-                    <div className="absolute -left-[9px] top-1.5 w-4 h-4 bg-teal-400 rounded-full group-hover:scale-125 transition-transform duration-300" />
+                    <motion.div
+                      className="absolute -left-[9px] top-1.5 w-4 h-4 bg-teal-400 rounded-full"
+                      whileHover={{ scale: 1.4 }}
+                    />
                     <div className="flex items-baseline gap-2 mb-1">
                       <h3 className="text-lg font-semibold text-slate-200">{exp.title}</h3>
                       <span className="text-sm text-slate-500 ml-auto">{exp.year}</span>
@@ -225,48 +303,84 @@ export default function Portfolio() {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {exp.skills.map((skill) => (
-                        <span
+                        <motion.span
                           key={skill}
                           className="text-xs px-3 py-1 bg-teal-400/10 rounded-full text-teal-300"
+                          whileHover={{ scale: 1.1, backgroundColor: 'rgba(20, 184, 166, 0.2)' }}
                         >
                           {skill}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </section>
 
             {/* Projects Section */}
-            <section id="projects" className="space-y-8 animate-fadeIn">
-              <h2 className="text-3xl font-bold tracking-tight text-slate-200">Projects</h2>
+            <section id="projects" className="space-y-8">
+              <motion.h2
+                className="text-3xl font-bold tracking-tight text-slate-200"
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6 }}
+                viewport={{ once: true }}
+              >
+                Projects
+              </motion.h2>
               <div className="space-y-8">
                 {projects.map((project, idx) => (
-                  <div
+                  <motion.div
                     key={idx}
                     className={`group border border-slate-700/50 rounded-lg p-6 transition-all duration-300 ${
                       project.link
                         ? 'cursor-pointer hover:bg-slate-800/30 hover:border-teal-400/50'
                         : 'hover:bg-slate-800/30 hover:border-teal-400/50'
                     }`}
-                    {...(project.link && {
-                      onClick: () => window.open(project.link, '_blank'),
-                    })}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: idx * 0.15 }}
+                    whileHover={{ y: -12, transition: { duration: 0.3 } }}
+                    onClick={() => project.link && window.open(project.link, '_blank')}
+                    viewport={{ once: true }}
                   >
-                    <div className="mb-4 h-40 bg-slate-800/50 rounded-md flex items-center justify-center overflow-hidden relative">
-                      <div className="absolute inset-0 bg-gradient-to-br from-teal-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <motion.div
+                      className="mb-4 h-40 bg-slate-800/50 rounded-md flex items-center justify-center overflow-hidden relative"
+                      whileHover={{ scale: 1.08 }}
+                      transition={{ duration: 0.3 }}
+                    >
                       {project.image ? (
-                        <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
+                        <motion.img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover"
+                        />
                       ) : (
                         <span className="text-slate-500 text-sm">Project Showcase</span>
                       )}
-                    </div>
+                    </motion.div>
                     <div className="flex items-baseline gap-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-semibold text-slate-200 group-hover:text-teal-400 transition-colors">{project.title}</h3>
+                        <h3 className="text-lg font-semibold text-slate-200 group-hover:text-teal-400 transition-colors">
+                          {project.title}
+                        </h3>
                         {project.link && (
-                          <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-teal-400 opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                          <motion.svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="w-4 h-4 text-teal-400"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={{ opacity: 0 }}
+                            whileHover={{ opacity: 1, scale: 1.2 }}
+                          >
+                            <path d="M15 3h6v6" />
+                            <path d="M10 14 21 3" />
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                          </motion.svg>
                         )}
                       </div>
                       {project.year && (
@@ -278,23 +392,30 @@ export default function Portfolio() {
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {project.skills.map((skill) => (
-                        <span
+                        <motion.span
                           key={skill}
                           className="text-xs px-3 py-1 bg-teal-400/10 rounded-full text-teal-300"
+                          whileHover={{ scale: 1.1 }}
                         >
                           {skill}
-                        </span>
+                        </motion.span>
                       ))}
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </section>
 
             {/* Footer */}
-            <div className="border-t border-slate-800 pt-12 pb-20 text-center text-sm text-slate-500">
+            <motion.div
+              className="border-t border-slate-800 pt-12 pb-20 text-center text-sm text-slate-500"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               <p>Designed & built by Rajif Fandi</p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
@@ -303,14 +424,31 @@ export default function Portfolio() {
       <div className="lg:hidden bg-slate-950">
         <div className="border-b border-slate-800 bg-slate-950/95 sticky top-0 z-10 backdrop-blur-sm">
           <div className="max-w-2xl mx-auto px-6 py-8">
-            <h1 className="text-3xl font-bold tracking-tight mb-2 text-slate-200">Rajif Fandi</h1>
-            <p className="text-base text-slate-300 mb-1">Software Engineering Student</p>
-            <p className="text-base text-slate-300 mb-4">& UI/UX Enthusiast</p>
-            
-            {/* Mobile Navigation */}
-            <nav className="flex gap-6 overflow-x-auto pb-2">
+            <motion.h1
+              className="text-3xl font-bold tracking-tight mb-2 text-slate-200"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              Rajif Fandi
+            </motion.h1>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <p className="text-base text-slate-300 mb-1">Software Engineering Student</p>
+              <p className="text-base text-slate-300 mb-4">& UI/UX Enthusiast</p>
+            </motion.div>
+
+            <motion.nav
+              className="flex gap-6 overflow-x-auto pb-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               {navItems.map((item) => (
-                <button
+                <motion.button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`text-xs uppercase tracking-widest whitespace-nowrap pb-2 border-b-2 transition-all duration-300 ${
@@ -318,11 +456,13 @@ export default function Portfolio() {
                       ? 'border-teal-400 text-slate-200'
                       : 'border-transparent text-slate-600'
                   }`}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   {item.label}
-                </button>
+                </motion.button>
               ))}
-            </nav>
+            </motion.nav>
           </div>
         </div>
 
@@ -331,14 +471,20 @@ export default function Portfolio() {
           {/* About */}
           <section id="about" className="space-y-4 pt-4">
             <h2 className="text-2xl font-bold text-slate-200">About</h2>
-            <div className="space-y-3 text-sm text-slate-400 leading-relaxed">
+            <motion.div
+              className="space-y-3 text-sm text-slate-400 leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               <p>
                 I&apos;m a Software Engineering Technology student at Politeknik Wilmar Bisnis Indonesia with a strong passion for web and mobile development, UI/UX design, and multimedia production.
               </p>
               <p>
                 I believe in creating solutions that are not only technically robust but also highly user-centric.
               </p>
-            </div>
+            </motion.div>
           </section>
 
           {/* Experience */}
@@ -346,7 +492,14 @@ export default function Portfolio() {
             <h2 className="text-2xl font-bold text-slate-200">Experience</h2>
             <div className="space-y-8">
               {experiences.map((exp, idx) => (
-                <div key={idx} className="border-l-2 border-slate-700/50 pl-4 space-y-2">
+                <motion.div
+                  key={idx}
+                  className="border-l-2 border-slate-700/50 pl-4 space-y-2"
+                  initial={{ opacity: 0, x: -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                >
                   <div>
                     <h3 className="font-semibold text-slate-200">{exp.title}</h3>
                     <p className="text-xs text-slate-500">{exp.year}</p>
@@ -354,15 +507,16 @@ export default function Portfolio() {
                   <p className="text-sm text-slate-400 leading-relaxed">{exp.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {exp.skills.map((skill) => (
-                      <span
+                      <motion.span
                         key={skill}
                         className="text-xs px-2 py-1 bg-teal-400/10 rounded text-teal-300"
+                        whileHover={{ scale: 1.1 }}
                       >
                         {skill}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
@@ -372,27 +526,33 @@ export default function Portfolio() {
             <h2 className="text-2xl font-bold text-slate-200">Projects</h2>
             <div className="space-y-6">
               {projects.map((project, idx) => (
-                <div
+                <motion.div
                   key={idx}
                   className={`border border-slate-700/50 rounded-lg p-4 space-y-3 bg-slate-800/20 ${
                     project.link ? 'cursor-pointer active:bg-slate-800/40' : ''
                   }`}
-                  {...(project.link && {
-                    onClick: () => window.open(project.link, '_blank'),
-                  })}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  whileHover={{ y: -8 }}
+                  onClick={() => project.link && window.open(project.link, '_blank')}
+                  viewport={{ once: true }}
                 >
-                  <div className="h-32 bg-slate-800/50 rounded-md flex items-center justify-center overflow-hidden relative">
+                  <motion.div
+                    className="h-32 bg-slate-800/50 rounded-md flex items-center justify-center overflow-hidden relative"
+                    whileHover={{ scale: 1.05 }}
+                  >
                     {project.image ? (
                       <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-slate-500 text-xs">Project Showcase</span>
                     )}
-                  </div>
+                  </motion.div>
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="font-semibold text-slate-200">{project.title}</h3>
                       {project.link && (
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
                       )}
                     </div>
                     {project.year && <p className="text-xs text-slate-500">{project.year}</p>}
@@ -400,75 +560,71 @@ export default function Portfolio() {
                   <p className="text-sm text-slate-400 leading-relaxed">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {project.skills.map((skill) => (
-                      <span
+                      <motion.span
                         key={skill}
                         className="text-xs px-2 py-1 bg-teal-400/10 rounded text-teal-300"
+                        whileHover={{ scale: 1.1 }}
                       >
                         {skill}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
 
           {/* Mobile Socials */}
-          <div className="flex gap-4 justify-center pt-8 border-t border-slate-800">
-            <a
+          <motion.div
+            className="flex gap-4 justify-center pt-8 border-t border-slate-800"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.a
               href="https://github.com/"
               target="_blank"
               rel="noreferrer"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="GitHub"
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.9 }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="mailto:rajiffandi842@gmail.com"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="Email"
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.9 }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-            <a
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+            </motion.a>
+            <motion.a
               href="https://www.instagram.com/rj.fandi/"
               target="_blank"
               rel="noreferrer"
               className="text-slate-400 hover:text-teal-400 transition-colors"
               aria-label="Instagram"
+              whileHover={{ scale: 1.2 }}
+              whileTap={{ scale: 0.9 }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-          </div>
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
+            </motion.a>
+          </motion.div>
 
           {/* Footer */}
-          <div className="text-center text-xs text-slate-500 pb-12">
+          <motion.div
+            className="text-center text-xs text-slate-500 pb-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+          >
             <p>Designed & built by Rajif Fandi</p>
-          </div>
+          </motion.div>
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-          from { opacity: 0; transform: translateX(-20px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.8s ease-out forwards;
-        }
-        .animate-slideInLeft {
-          animation: slideInLeft 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        .animation-delay-100 { animation-delay: 100ms; }
-        .animation-delay-200 { animation-delay: 200ms; }
-        .animation-delay-300 { animation-delay: 300ms; }
-      `}</style>
     </div>
   )
 }
