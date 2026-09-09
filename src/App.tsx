@@ -74,6 +74,12 @@ export default function Portfolio() {
 
   const experiences: Experience[] = [
     {
+      title: 'Web & Multimedia Specialist (Contract) - Huelogy / OC Production Sdn. Bhd.',
+      year: '3-Month Contract',
+      description: 'Designed Krispysang UI/UX & logo, created Linky card designs, and produced B2B marketing media.',
+      skills: ['UI/UX Design', 'Brand Identity', 'Graphic Design', 'Digital Marketing'],
+    },
+    {
       title: 'Project Lead - P2MW Kemendikbudristek Grant',
       year: '2025',
       description: 'Secured national-level funding for creative business development. Managed end-to-end project planning, product development, and systematic reporting.',
@@ -95,12 +101,20 @@ export default function Portfolio() {
 
   const projects: Project[] = [
     {
-      title: 'Cryptohub Web Application',
-      image: '/cryptohub.png',
+      title: 'Krispysang - UI/UX & Brand Identity',
+      image: '/design krispysang.png',
       year: '2025',
-      description: 'Academic Project: Developed a modern web interface for cryptocurrency tracking and management. Built responsive UI components and integrated data structures.',
-      link: 'https://cryptohub-tawny-eight.vercel.app/',
-      skills: ['React', 'Vite', 'TypeScript', 'Tailwind CSS'],
+      description: 'Designed official logo, brand identity assets, and responsive web UI/UX interface for Krispysang under Huelogy / OC Production Sdn. Bhd.',
+      link: 'http://www.krispysang.com/',
+      skills: ['UI/UX Design', 'Figma', 'Brand Identity', 'Graphic Design'],
+    },
+    {
+      title: 'VR Portfolio Gallery Web Application',
+      image: '/game 3d portfolio campus.png',
+      year: '2026',
+      description: 'Interactive Virtual Reality portfolio showcase application built with modern web technologies and deployed on Vercel.',
+      link: 'https://vr-portfolio-gallery.vercel.app/',
+      skills: ['Next.js', 'Interactive Web', 'Vercel', 'Web Development'],
     },
     {
       title: 'Campus Performance Monitoring System',
