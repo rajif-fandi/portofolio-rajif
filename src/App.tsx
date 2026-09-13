@@ -101,9 +101,25 @@ export default function Portfolio() {
 
   const projects: Project[] = [
     {
+      title: 'Huelogy Web - UI/UX Prototype',
+      image: '/huelogy-web-figma.png',
+      year: '2026',
+      description: 'Designed and prototyped the user interface and user experience for the Huelogy website directly within Figma.',
+      link: 'https://www.figma.com/design/ffTJfq5n92jtGqFuWvhXAW/design-3-web-hue?node-id=0-1&t=nIqMIdMXmjelnXOS-1',
+      skills: ['UI/UX Design', 'Figma', 'Web Prototyping', 'Wireframing'],
+    },
+    {
+      title: 'Linky - Graphic Card & Bunting Design',
+      image: '/linky-figma.png',
+      year: '2026',
+      description: 'Comprehensive design project including physical graphic cards, promotional bunting, and Linky visual assets structured directly within Figma.',
+      link: 'https://www.figma.com/design/E73agIzmBtINDlBKoPyT9d/Linky?node-id=0-1&t=z7140rGMGJ0Vwcpv-1',
+      skills: ['Figma', 'Graphic Design', 'Visual Identity', 'Mockup Design'],
+    },
+    {
       title: 'Krispysang - UI/UX & Brand Identity',
       image: '/design krispysang.png',
-      year: '2025',
+      year: '2026',
       description: 'Designed official logo, brand identity assets, and responsive web UI/UX interface for Krispysang under Huelogy / OC Production Sdn. Bhd.',
       link: 'http://www.krispysang.com/',
       skills: ['UI/UX Design', 'Figma', 'Brand Identity', 'Graphic Design'],
