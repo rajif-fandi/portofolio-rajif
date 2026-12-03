@@ -78,7 +78,7 @@ export interface FeaturedApp {
 
 export const featuredApp: FeaturedApp = {
   title: "Juno's Operational Manual",
-  subtitle: 'Coffee shop operations app · PWA',
+  subtitle: 'Coffee shop operations app · Web',
   year: '2026',
   role: 'Product Design & Full-stack',
   description:
@@ -87,7 +87,7 @@ export const featuredApp: FeaturedApp = {
     'Photo-proof checklists per shift & department',
     'Manager approval flow feeding performance scores',
     'Payroll slips, roles & access control',
-    'Bilingual (ID / EN), installable on iOS & Android',
+    'Bilingual (ID / EN), used on desktop & mobile',
   ],
   skills: ['Next.js', 'Supabase', 'Tailwind CSS', 'PWA'],
   screens: [
@@ -104,8 +104,8 @@ export const featuredCount = 2
 
 export const profile = {
   name: 'Rajif Fandi',
-  role: 'Software Engineering Student',
-  tagline: 'Bridging technical functionality with visual aesthetics through code, design, and multimedia.',
+  role: 'Web Developer & Graphic Designer',
+  tagline: 'I design and build websites, web apps and brand visuals for real businesses — from the first sketch to a product people use every day.',
   email: 'rajiffandi842@gmail.com',
   location: 'Indonesia',
   campus: 'Politeknik Wilmar Bisnis Indonesia',

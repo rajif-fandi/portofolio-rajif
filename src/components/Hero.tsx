@@ -42,7 +42,7 @@ export function Hero() {
               className="mb-8 flex items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-gold-300"
             >
               <span className="h-px w-10 bg-gold-300/50" />
-              {profile.name} — Portfolio
+              {profile.name} — {profile.role}
             </motion.p>
 
             <h1 className="font-display text-[3.4rem] font-medium leading-[0.95] text-ivory sm:text-7xl md:text-8xl lg:text-[8.5rem]">
@@ -61,7 +61,7 @@ export function Hero() {
               className="mt-10 grid max-w-2xl gap-6 border-t border-gold-300/15 pt-8 md:grid-cols-[1fr_auto] md:items-end"
             >
               <p className="text-base leading-relaxed text-muted md:text-lg">
-                {profile.role} at {profile.campus}. {profile.tagline}
+                {profile.tagline}
               </p>
               <Magnetic>
                 <a

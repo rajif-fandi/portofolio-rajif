@@ -82,12 +82,13 @@ export function About() {
               <Sparkles className="h-6 w-6 text-gold-300" />
               <div className="space-y-4 text-base leading-relaxed text-muted md:text-lg">
                 <p>
-                  I&apos;m a <span className="font-display text-xl italic text-gold-200">Software Engineering Technology</span> student with a strong
-                  passion for web and mobile development, UI/UX design, and multimedia production.
+                  I&apos;m a <span className="font-display text-xl italic text-gold-200">web developer and graphic designer</span>.
+                  I build websites and web apps end-to-end — from interface design to database and deployment — and
+                  create the visual identity that goes with them.
                 </p>
                 <p>
-                  Great software comes from understanding both the technical foundations and the human experience —
-                  whether that&apos;s crafting intuitive interfaces or structuring robust systems.
+                  My work is already used by real businesses: a boutique resort that takes bookings and payments
+                  through the website I built, and a coffee shop team that runs its daily operations on my app.
                 </p>
               </div>
             </div>
@@ -101,7 +102,7 @@ export function About() {
               <p className="font-display text-7xl font-medium text-gold text-ivory">
                 <Counter to={totalProjects} suffix="+" />
               </p>
-              <p className="mt-2 text-sm text-muted">Projects shipped across web, design & media</p>
+              <p className="mt-2 text-sm text-muted">Projects shipped across web & design</p>
             </div>
           </SpotlightCard>
         </Reveal>
@@ -112,7 +113,7 @@ export function About() {
               <p className="font-display text-7xl font-medium text-gold text-ivory">
                 <Counter to={experiences.length} />
               </p>
-              <p className="mt-2 text-sm text-muted">Roles in teams, grants & production</p>
+              <p className="mt-2 text-sm text-muted">Professional & organisational roles</p>
             </div>
           </SpotlightCard>
         </Reveal>

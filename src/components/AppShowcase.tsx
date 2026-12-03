@@ -181,7 +181,7 @@ export function AppShowcase() {
           {[
             ['Role', featuredApp.role],
             ['Year', featuredApp.year],
-            ['Platform', 'Mobile-first PWA'],
+            ['Platform', 'Desktop & mobile'],
             ['Screens', `${screens.length} shown`],
           ].map(([k, v]) => (
             <div key={k} className="bg-ink p-4">
