@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Lock, Pause, Play } from 'lucide-react'
+import { Lock, Pause, Play } from 'lucide-react'
 import { featuredApp } from '../data'
-import { Magnetic, Reveal, Tag } from './ui'
+import { Reveal, Tag } from './ui'
 
 const ease = [0.22, 1, 0.36, 1] as const
 const screens = featuredApp.screens
@@ -206,20 +206,10 @@ export function AppShowcase() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Magnetic>
-            <a
-              href={featuredApp.url}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-gold-300/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-200 transition-colors hover:bg-gold-300 hover:text-ink"
-            >
-              Open app
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </Magnetic>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-muted">Login required · internal tool</span>
-        </div>
+        <p className="mt-10 inline-flex items-center gap-2 rounded-full border border-gold-300/20 px-4 py-2 text-[11px] uppercase tracking-[0.2em] text-muted">
+          <Lock className="h-3 w-3 text-gold-300" />
+          Private client app · in daily use
+        </p>
       </Reveal>
     </div>
   )

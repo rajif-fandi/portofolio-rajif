@@ -68,8 +68,6 @@ export interface AppScreen {
 export interface FeaturedApp {
   title: string
   subtitle: string
-  url: string
-  domain: string
   year: string
   role: string
   description: string
@@ -80,13 +78,11 @@ export interface FeaturedApp {
 
 export const featuredApp: FeaturedApp = {
   title: "Juno's Operational Manual",
-  subtitle: 'Internal operations app · PWA',
-  url: 'https://juno-os-two.vercel.app/',
-  domain: 'juno-os-two.vercel.app',
+  subtitle: 'Coffee shop operations app · PWA',
   year: '2026',
   role: 'Product Design & Full-stack',
   description:
-    'An installable operations app for a restaurant & bar team — replacing paper checklists with photo-verified shift tasks, complaint logging, manager approval and an automatic best-employee score.',
+    'A private operations app built for a coffee shop team, now in daily use — replacing paper checklists with photo-verified shift tasks, complaint logging, manager approval and an automatic best-employee score.',
   highlights: [
     'Photo-proof checklists per shift & department',
     'Manager approval flow feeding performance scores',
