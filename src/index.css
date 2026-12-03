@@ -1,5 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+
+  --color-ink: #0b0a09;
+  --color-surface: #13120f;
+  --color-ivory: #efe8da;
+  --color-muted: #8f887b;
+  --color-gold-100: #f3e6c8;
+  --color-gold-200: #e6cf9c;
+  --color-gold-300: #d4b57a;
+  --color-gold-400: #c29d5c;
+  --color-gold-500: #a8823f;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-glow: glow 14s ease-in-out infinite alternate;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes glow {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+  100% { transform: translate(6%, 4%) scale(1.15); opacity: 1; }
+}
+
+/* Auto-scrolling website screenshot. --dist and --dur are set from JS. */
+@keyframes screen-scroll {
+  0%, 8% { transform: translateY(0); }
+  92%, 100% { transform: translateY(var(--dist, 0px)); }
+}
+.screen-scroll {
+  animation: screen-scroll var(--dur, 20s) ease-in-out infinite alternate;
+}
+
 html,
 body {
-  background-color: #020617; /* Warna slate-950 Tailwind */
+  background-color: #0b0a09;
+  scroll-behavior: smooth;
 }
-@import "tailwindcss";
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  letter-spacing: -0.01em;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(212 181 122 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(212 181 122 / 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Film-grain overlay for a richer, printed feel. */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* Champagne-gold shimmer text. */
+.text-gold {
+  background: linear-gradient(100deg, #a8823f 0%, #e6cf9c 30%, #fff4dc 45%, #d4b57a 60%, #a8823f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgb(212 181 122 / 0.5), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .text-gold, .animate-marquee, .animate-spin-slow, .animate-glow, .screen-scroll { animation: none; }
+}
