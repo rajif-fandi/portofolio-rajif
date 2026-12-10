@@ -113,135 +113,114 @@ function RotatingBadge() {
 
 export function Hero() {
   const pointer = usePointer()
-  const photoX = useTransform(pointer.x, (v) => v * -6)
+  const [first, ...rest] = profile.name.split(' ')
 
   return (
     <section id="home" className="relative overflow-hidden bg-ink text-ivory">
       {/* soft gold glow + faint grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_38%,rgb(212_181_122/0.14)_0%,transparent_55%)]" />
-      <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgb(239_232_218/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(239_232_218/0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_30%_20%,black_10%,transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgb(212_181_122/0.13)_0%,transparent_55%)]" />
+      <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgb(239_232_218/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(239_232_218/0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_50%_45%,black_15%,transparent_65%)]" />
 
-      <div className="relative mx-auto grid min-h-svh max-w-7xl grid-cols-1 items-end gap-6 px-6 pt-28 lg:grid-cols-12 lg:gap-0 lg:px-10">
-        {/* Copy */}
-        <div className="relative z-30 pb-6 lg:col-span-6 lg:self-center lg:pb-28">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mb-7 flex items-center gap-4 text-[10px] uppercase tracking-[0.35em] text-gold-300 sm:text-[11px]"
-          >
-            <span className="h-px w-10 bg-gold-300/60" />
-            {profile.name} — {profile.role}
-          </motion.p>
+      <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center px-6 pb-28 pt-32 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.35em] text-gold-300 sm:text-xs"
+        >
+          <span className="h-px w-8 bg-gold-300/60 sm:w-12" />
+          Hello, I&apos;m
+          <span className="h-px w-8 bg-gold-300/60 sm:w-12" />
+        </motion.p>
 
-          <h1 className="font-display text-[3.2rem] font-medium leading-[0.95] text-ivory sm:text-7xl lg:text-[5rem] xl:text-[5.6rem]">
-            <SplitWords text="Crafting refined" delay={0.4} />
-            <br />
-            <span className="italic">
-              <SplitWords text="digital experiences." delay={0.65} className="text-gold" />
-            </span>
-          </h1>
+        {/* The name is the headline */}
+        <h1 className="font-display text-[4.2rem] font-medium leading-[0.9] text-ivory min-[400px]:text-[4.8rem] sm:text-[7.5rem] lg:text-[10rem] xl:text-[11.5rem]">
+          <SplitWords text={first} delay={0.4} />
+          <span className="italic">
+            <SplitWords text={rest.join(' ')} delay={0.55} className="text-gold" />
+          </span>
+        </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.1, ease }}
-            className="mt-7 max-w-md text-base leading-relaxed text-ivory/60 md:text-lg"
-          >
-            {profile.tagline}
-          </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.9, ease }}
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-ivory/80 sm:gap-x-4 sm:text-sm sm:tracking-[0.3em]"
+        >
+          Web Developer
+          <span className="h-1.5 w-1.5 rotate-45 bg-gold-300" />
+          Graphic Designer
+        </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.25, ease }}
-            className="mt-9 flex flex-wrap items-center gap-3"
-          >
-            <Magnetic>
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-3 rounded-full bg-gold-300 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-gold-200"
-              >
-                View work
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-ivory/15 bg-white/[0.03] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory backdrop-blur transition-colors hover:border-gold-300/50 hover:text-gold-200"
-              >
-                Get in touch
-              </a>
-            </Magnetic>
-          </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.1, ease }}
+          className="mt-8 max-w-xl text-base leading-relaxed text-ivory/60 md:text-lg"
+        >
+          <span className="font-display text-xl italic text-ivory/90 md:text-2xl">Crafting refined digital experiences.</span>
+          <br />
+          {profile.tagline}
+        </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.6 }}
-            className="mt-10 hidden items-center gap-4 sm:flex"
-          >
-            <div className="flex -space-x-2">
-              {[featured.cover, featuredApp.screens[1].image, featured.pages[1].image].map((src) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt=""
-                  className="h-10 w-10 rounded-full border-2 border-ink object-cover object-top"
-                />
-              ))}
-            </div>
-            <p className="text-sm leading-snug text-ivory/60">
-              Trusted by a boutique resort
-              <br />& a coffee shop team.
-            </p>
-          </motion.div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.25, ease }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+        >
+          <Magnetic>
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-3 rounded-full bg-gold-300 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-gold-200"
+            >
+              View work
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-ivory/15 bg-white/[0.03] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory backdrop-blur transition-colors hover:border-gold-300/50 hover:text-gold-200"
+            >
+              Get in touch
+            </a>
+          </Magnetic>
+        </motion.div>
 
-        {/* Portrait — anchored bottom-right on large screens. No transform/opacity on these wrappers: they would isolate the blend. */}
-        <div className="relative -mx-6 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:w-[58%]">
-          <div className="relative -mr-[4%] ml-auto w-[105%] max-w-[560px] sm:w-[85%] lg:absolute lg:bottom-0 lg:right-[-5%] lg:mr-0 lg:h-[82svh] lg:max-h-[820px] lg:w-auto lg:max-w-none">
-            {/* The photo sits on the same ink black; lighten lets the gold glow show through its background. */}
-            <motion.img
-              src="/portrait.jpg"
-              alt={profile.name}
-              draggable={false}
-              style={{ x: photoX }}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.5, ease }}
-              className="relative z-10 block h-auto w-full select-none mix-blend-lighten lg:h-full lg:w-auto"
-            />
-
-            {/* Floating cards, kept off the face */}
-            <div className="pointer-events-none absolute inset-0 z-20 hidden md:block">
-              <Floating pointer={pointer} depth={16} delay={1.45} className="right-[-1%] top-[67%]" rotate={4}>
-                <Chip icon={<PenTool className="h-4 w-4" />} title="Graphic Design" text="Brand & visual identity" />
-              </Floating>
-              <Floating pointer={pointer} depth={-14} delay={1.3} className="left-[-7%] top-[47%]" rotate={-3}>
-                <Chip icon={<Code2 className="h-4 w-4" />} title="Development" text="Websites & web apps" />
-              </Floating>
-              <Floating pointer={pointer} depth={20} delay={1.6} className="left-[-18%] top-[63%]" rotate={3} float={8}>
-                <Chip icon={<Layers className="h-4 w-4" />} title="UI / UX" text="Interfaces people enjoy" />
-              </Floating>
-            </div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.6 }}
+          className="mt-10 hidden items-center gap-4 text-left sm:flex"
+        >
+          <div className="flex -space-x-2">
+            {[featured.cover, featuredApp.screens[1].image, featured.pages[1].image].map((src) => (
+              <img key={src} src={src} alt="" className="h-10 w-10 rounded-full border-2 border-ink object-cover object-top" />
+            ))}
           </div>
-        </div>
+          <p className="text-sm leading-snug text-ivory/60">
+            Trusted by a boutique resort
+            <br />& a coffee shop team.
+          </p>
+        </motion.div>
       </div>
 
-      {/* Rotating badge */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 1.2 }}
-        className="absolute right-8 top-28 z-30 hidden xl:block"
-      >
-        <RotatingBadge />
-      </motion.div>
-
-      {/* Soft fade into the next section */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-b from-transparent to-ink md:h-32" />
+      {/* Floating skill cards around the name (large screens) */}
+      <div className="pointer-events-none absolute inset-0 z-20 mx-auto hidden max-w-[1440px] xl:block">
+        <Floating pointer={pointer} depth={-14} delay={1.3} className="left-[5%] top-[24%]" rotate={-5}>
+          <Chip icon={<Code2 className="h-4 w-4" />} title="Development" text="Websites & web apps" />
+        </Floating>
+        <Floating pointer={pointer} depth={18} delay={1.45} className="right-[5%] top-[30%]" rotate={4}>
+          <Chip icon={<PenTool className="h-4 w-4" />} title="Graphic Design" text="Brand & visual identity" />
+        </Floating>
+        <Floating pointer={pointer} depth={20} delay={1.6} className="left-[8%] top-[66%]" rotate={3} float={8}>
+          <Chip icon={<Layers className="h-4 w-4" />} title="UI / UX" text="Interfaces people enjoy" />
+        </Floating>
+        <Floating pointer={pointer} depth={-16} delay={1.2} className="right-[8%] top-[64%]" float={8}>
+          <RotatingBadge />
+        </Floating>
+      </div>
 
       {/* Bottom notes */}
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 mx-auto hidden max-w-7xl justify-between px-10 lg:flex">
