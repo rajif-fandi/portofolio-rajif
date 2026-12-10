@@ -3,6 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { ArrowUpRight, Code2, Layers, PenTool, Sparkles } from 'lucide-react'
 import { featured, featuredApp, profile } from '../data'
 import { Magnetic } from './ui'
+import { GoldDust } from './GoldDust'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -122,6 +123,7 @@ export function Hero() {
       {/* soft gold glow + faint grid */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgb(212_181_122/0.13)_0%,transparent_55%)]" />
       <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgb(239_232_218/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(239_232_218/0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_50%_45%,black_15%,transparent_65%)]" />
+      <GoldDust className="[mask-image:linear-gradient(to_bottom,black_70%,transparent)]" />
 
       <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col items-center justify-center px-6 pb-28 pt-32 text-center">
         <motion.p
