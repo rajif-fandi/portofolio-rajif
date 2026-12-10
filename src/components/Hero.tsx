@@ -8,11 +8,13 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 function SplitWords({ text, delay = 0, className }: { text: string; delay?: number; className?: string }) {
   return (
-    <span className={className}>
+    <span>
       {text.split(' ').map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          {/* className goes on the moving word itself: gradient text (background-clip) on a parent
+              is not painted through transformed children, so it would only appear once the animation ends. */}
           <motion.span
-            className="inline-block"
+            className={`inline-block ${className ?? ''}`}
             initial={{ y: '110%' }}
             animate={{ y: 0 }}
             transition={{ duration: 1.1, delay: delay + i * 0.09, ease }}
@@ -137,7 +139,7 @@ export function Hero() {
         <h1 className="font-display text-[4.2rem] font-medium leading-[0.9] text-ivory min-[400px]:text-[4.8rem] sm:text-[7.5rem] lg:text-[10rem] xl:text-[11.5rem]">
           <SplitWords text={first} delay={0.4} />
           <span className="italic">
-            <SplitWords text={rest.join(' ')} delay={0.55} className="text-gold" />
+            <SplitWords text={rest.join(' ')} delay={0.5} className="text-gold" />
           </span>
         </h1>
 
