@@ -29,15 +29,6 @@
   100% { transform: translate(6%, 4%) scale(1.15); opacity: 1; }
 }
 
-/* Auto-scrolling website screenshot. --dist and --dur are set from JS. */
-@keyframes screen-scroll {
-  0%, 8% { transform: translateY(0); }
-  92%, 100% { transform: translateY(var(--dist, 0px)); }
-}
-.screen-scroll {
-  animation: screen-scroll var(--dur, 20s) ease-in-out infinite alternate;
-}
-
 html,
 body {
   background-color: #0b0a09;
@@ -87,5 +78,5 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .text-gold, .animate-marquee, .animate-spin-slow, .animate-glow, .screen-scroll { animation: none; }
+  .text-gold, .animate-marquee, .animate-spin-slow, .animate-glow { animation: none; }
 }

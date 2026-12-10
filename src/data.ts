@@ -56,6 +56,8 @@ export const featured: FeaturedProject = {
     { label: 'Experiences', path: '/island-experience', image: '/projects/giliamor/experience.jpg' },
     { label: 'Manna Bar', path: '/manna-bar', image: '/projects/giliamor/manna-bar.jpg' },
     { label: 'Gallery', path: '/gallery', image: '/projects/giliamor/gallery.jpg' },
+    { label: 'Travel', path: '/getting-here', image: '/projects/giliamor/getting-here.jpg' },
+    { label: 'Booking', path: '/book', image: '/projects/giliamor/book.jpg' },
   ],
 }
 

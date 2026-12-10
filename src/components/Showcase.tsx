@@ -7,22 +7,23 @@ import { Magnetic, Reveal, Tag } from './ui'
 const ease = [0.22, 1, 0.36, 1] as const
 
 /**
- * A full-page screenshot inside a fixed-size frame that slowly scrolls
- * top → bottom → top, so a whole page fits in a small space. Pauses on hover.
+ * A full-page screenshot inside a fixed-size frame that slowly scrolls to the bottom,
+ * rests there only briefly, then glides back to the top. Pauses on hover.
+ * Holds are fixed times (not a share of the loop), so long pages don't linger on the footer.
  */
-function AutoScrollScreen({ src, alt, speed = 70 }: { src: string; alt: string; speed?: number }) {
+function AutoScrollScreen({ src, alt, speed = 95 }: { src: string; alt: string; speed?: number }) {
   const frame = useRef<HTMLDivElement>(null)
   const img = useRef<HTMLImageElement>(null)
-  const [vars, setVars] = useState({ dist: 0, dur: 20 })
+  const anim = useRef<Animation | null>(null)
+  const [dist, setDist] = useState(0)
 
   const measure = useCallback(() => {
     const f = frame.current
     const i = img.current
     if (!f || !i || !i.naturalWidth) return
     const rendered = (f.clientWidth / i.naturalWidth) * i.naturalHeight
-    const dist = Math.max(0, rendered - f.clientHeight)
-    setVars({ dist, dur: Math.max(6, dist / speed) })
-  }, [speed])
+    setDist(Math.round(Math.max(0, rendered - f.clientHeight)))
+  }, [])
 
   useEffect(() => {
     const ro = new ResizeObserver(measure)
@@ -30,16 +31,46 @@ function AutoScrollScreen({ src, alt, speed = 70 }: { src: string; alt: string; 
     return () => ro.disconnect()
   }, [measure])
 
+  useEffect(() => {
+    const i = img.current
+    if (!i || dist <= 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const holdTop = 1500
+    const down = Math.max(4000, (dist / speed) * 1000)
+    const holdBottom = 800
+    const up = Math.min(3000, Math.max(1400, down * 0.12))
+    const total = holdTop + down + holdBottom + up
+    const end = `translateY(-${dist}px)`
+    const a = i.animate(
+      [
+        { transform: 'translateY(0)', offset: 0 },
+        { transform: 'translateY(0)', offset: holdTop / total, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' },
+        { transform: end, offset: (holdTop + down) / total },
+        { transform: end, offset: (holdTop + down + holdBottom) / total, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' },
+        { transform: 'translateY(0)', offset: 1 },
+      ],
+      { duration: total, iterations: Infinity },
+    )
+    anim.current = a
+    return () => {
+      a.cancel()
+      anim.current = null
+    }
+  }, [dist, speed])
+
   return (
-    <div ref={frame} className="absolute inset-0 overflow-hidden">
+    <div
+      ref={frame}
+      className="absolute inset-0 overflow-hidden"
+      onPointerEnter={() => anim.current?.pause()}
+      onPointerLeave={() => anim.current?.play()}
+    >
       <img
         ref={img}
         src={src}
         alt={alt}
         onLoad={measure}
         draggable={false}
-        className="screen-scroll absolute inset-x-0 top-0 w-full select-none group-hover/screen:[animation-play-state:paused]"
-        style={{ '--dist': `-${vars.dist}px`, '--dur': `${vars.dur}s` } as React.CSSProperties}
+        className="absolute inset-x-0 top-0 w-full select-none"
       />
     </div>
   )
@@ -95,7 +126,7 @@ function PhoneFrame({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="group/screen relative w-[130px] rounded-[1.8rem] border border-gold-300/30 bg-[#1a1814] p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] xl:w-[150px]">
       <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.45rem] bg-ink">
-        <AutoScrollScreen src={src} alt={alt} speed={45} />
+        <AutoScrollScreen src={src} alt={alt} speed={60} />
         <div className="absolute left-1/2 top-1.5 h-4 w-14 -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>
@@ -254,6 +285,27 @@ export function Showcase() {
         <Reveal delay={0.15} className="lg:col-span-7">
           <div className="relative">
             <div className="animate-glow pointer-events-none absolute -inset-10 rounded-full bg-gold-400/10 blur-3xl" />
+            {/* Page switcher */}
+            <div className="relative mb-3 flex flex-wrap justify-end gap-1 md:mb-4 lg:pl-12">
+              {featured.pages.map((p, i) => (
+                <button
+                  key={p.label}
+                  onClick={() => setActive(i)}
+                  className={`relative px-1.5 py-2 text-[10.5px] uppercase tracking-[0.1em] xl:px-2 xl:text-[11px] transition-colors ${
+                    i === active ? 'text-gold-200' : 'text-muted hover:text-ivory'
+                  }`}
+                >
+                  {i === active && (
+                    <motion.span
+                      layoutId="showcase-tab"
+                      className="absolute inset-x-1.5 -bottom-px h-px bg-gold-300 xl:inset-x-2"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  {p.label}
+                </button>
+              ))}
+            </div>
             <div className="relative lg:pl-12">
               <BrowserFrame url={`${featured.domain}${page.path === '/' ? '' : page.path}`} onExpand={() => setOpen(true)}>
                 <AnimatePresence mode="popLayout">
@@ -285,27 +337,6 @@ export function Showcase() {
               </motion.div>
             </div>
 
-            {/* Page switcher */}
-            <div className="relative mt-6 flex flex-wrap justify-end gap-1 md:mt-8 lg:pl-12">
-              {featured.pages.map((p, i) => (
-                <button
-                  key={p.label}
-                  onClick={() => setActive(i)}
-                  className={`relative px-3 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors ${
-                    i === active ? 'text-gold-200' : 'text-muted hover:text-ivory'
-                  }`}
-                >
-                  {i === active && (
-                    <motion.span
-                      layoutId="showcase-tab"
-                      className="absolute inset-x-3 -bottom-px h-px bg-gold-300"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  {p.label}
-                </button>
-              ))}
-            </div>
           </div>
         </Reveal>
       </div>
