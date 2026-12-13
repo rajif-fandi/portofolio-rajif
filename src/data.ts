@@ -14,6 +14,8 @@ export interface Project {
   description: string
   link?: string
   skills: string[]
+  /** When set, the card opens an in-page gallery instead of following `link`. */
+  gallery?: { src: string; caption: string }[]
 }
 
 export interface ShowcasePage {
@@ -196,12 +198,23 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: 'Linky',
-    category: 'Graphic Card & Bunting',
-    image: '/linky-figma.png',
+    category: 'Brand Campaign · Print & Social',
+    image: '/projects/linky/cover.jpg',
     year: '2026',
-    description: 'Physical graphic cards, promotional bunting, and Linky visual assets structured within Figma.',
+    description: 'NFC smart business card campaign: Instagram slides, product mockups, roll-up banners and feather flags, all designed in Figma.',
     link: 'https://www.figma.com/design/E73agIzmBtINDlBKoPyT9d/Linky?node-id=0-1&t=z7140rGMGJ0Vwcpv-1',
     skills: ['Figma', 'Graphic Design', 'Visual Identity'],
+    gallery: [
+      { src: '/projects/linky/smart-card.jpg', caption: 'Instagram — The Smarter Business Card' },
+      { src: '/projects/linky/tap-connect.jpg', caption: 'Instagram — Tap. Connect. Done.' },
+      { src: '/projects/linky/one-tap.jpg', caption: 'Instagram — One Tap' },
+      { src: '/projects/linky/no-friction.jpg', caption: 'Instagram — No friction. No delay.' },
+      { src: '/projects/linky/card-holder.jpg', caption: 'Product mockup — felt card holder' },
+      { src: '/projects/linky/connectd-card.jpg', caption: 'Card design — front & back' },
+      { src: '/projects/linky/standing-meet.jpg', caption: 'Roll-up banner — Meet Linky' },
+      { src: '/projects/linky/standing-app.jpg', caption: 'Roll-up banner — Get started' },
+      { src: '/projects/linky/flag.jpg', caption: 'Feather flag' },
+    ],
   },
   {
     title: 'Campus Performance Monitoring',
