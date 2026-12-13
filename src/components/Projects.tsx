@@ -81,7 +81,7 @@ function Gallery({ project, onClose }: { project: Project; onClose: () => void }
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-full max-w-full rounded-xl object-contain shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]"
+            className="max-h-full max-w-full rounded-xl object-contain shadow-[0_40px_100px_-30px_rgba(0,0,0,0.3)]"
           />
         </AnimatePresence>
         <button onClick={(e) => (e.stopPropagation(), go(1))} aria-label="Next" className={`${arrow} right-3 md:right-6`}>

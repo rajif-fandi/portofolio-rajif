@@ -78,14 +78,14 @@ function AutoScrollScreen({ src, alt, speed = 95 }: { src: string; alt: string; 
 
 function BrowserFrame({ url, children, onExpand }: { url: string; children: React.ReactNode; onExpand: () => void }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-gold-300/20 bg-surface shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] ring-1 ring-black/40">
-      <div className="flex items-center gap-3 border-b border-white/5 bg-[#1a1814] px-4 py-3">
+    <div className="overflow-hidden rounded-xl border border-gold-300/20 bg-surface shadow-[0_40px_120px_-30px_rgba(0,0,0,0.3)] ring-1 ring-black/5">
+      <div className="flex items-center gap-3 border-b border-black/5 bg-[#ececea] px-4 py-3">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
         </div>
-        <div className="mx-auto flex min-w-0 max-w-sm flex-1 items-center justify-center gap-2 rounded-md bg-black/30 px-3 py-1 text-[11px] text-muted">
+        <div className="mx-auto flex min-w-0 max-w-sm flex-1 items-center justify-center gap-2 rounded-md bg-white px-3 py-1 text-[11px] text-muted">
           <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <rect x="5" y="11" width="14" height="10" rx="2" />
             <path d="M8 11V7a4 4 0 0 1 8 0v4" />
@@ -124,7 +124,7 @@ function BrowserFrame({ url, children, onExpand }: { url: string; children: Reac
 
 function PhoneFrame({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="group/screen relative w-[130px] rounded-[1.8rem] border border-gold-300/30 bg-[#1a1814] p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] xl:w-[150px]">
+    <div className="group/screen relative w-[130px] rounded-[1.8rem] border border-gold-300/30 bg-[#1a1814] p-1.5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.35)] xl:w-[150px]">
       <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.45rem] bg-ink">
         <AutoScrollScreen src={src} alt={alt} speed={60} />
         <div className="absolute left-1/2 top-1.5 h-4 w-14 -translate-x-1/2 rounded-full bg-black" />
@@ -320,7 +320,7 @@ export function Showcase() {
                     <AutoScrollScreen src={page.image} alt={`${featured.title} — ${page.label} page`} />
                   </motion.div>
                 </AnimatePresence>
-                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory/80 opacity-0 backdrop-blur transition-opacity group-hover/screen:opacity-100">
+                <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-white/85 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-ivory/80 opacity-0 backdrop-blur transition-opacity group-hover/screen:opacity-100">
                   Click to view full page
                 </span>
               </BrowserFrame>

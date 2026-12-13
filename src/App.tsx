@@ -1,7 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import { Background, ScrollProgress } from './components/Background'
 import { Navbar } from './components/Navbar'
-import { Hero } from './components/Hero'
+import { ShelfHero } from './components/ShelfHero'
 import { About } from './components/About'
 import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
@@ -15,7 +15,7 @@ export default function App() {
         <ScrollProgress />
         <Navbar />
         <main>
-          <Hero />
+          <ShelfHero />
           <About />
           <Experience />
           <Projects />

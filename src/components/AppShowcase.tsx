@@ -10,7 +10,7 @@ const screens = featuredApp.screens
 function Phone({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
     <div
-      className={`rounded-[2.2rem] border border-gold-300/30 bg-[#1a1814] p-1.5 shadow-[0_40px_90px_-25px_rgba(0,0,0,0.95)] ${className}`}
+      className={`rounded-[2.2rem] border border-gold-300/30 bg-[#1a1814] p-1.5 shadow-[0_40px_90px_-25px_rgba(0,0,0,0.35)] ${className}`}
     >
       <div className="relative aspect-[375/812] overflow-hidden rounded-[1.85rem] bg-[#e9e4dc]">
         <AnimatePresence initial={false}>

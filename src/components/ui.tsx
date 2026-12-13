@@ -37,8 +37,8 @@ export function SpotlightCard({ children, className = '' }: { children: ReactNod
     y.set(e.clientY - rect.top)
   }
 
-  const glow = useMotionTemplate`radial-gradient(420px circle at ${x}px ${y}px, rgb(212 181 122 / 0.10), transparent 70%)`
-  const border = useMotionTemplate`radial-gradient(260px circle at ${x}px ${y}px, rgb(212 181 122 / 0.55), transparent 70%)`
+  const glow = useMotionTemplate`radial-gradient(420px circle at ${x}px ${y}px, rgb(0 0 0 / 0.05), transparent 70%)`
+  const border = useMotionTemplate`radial-gradient(260px circle at ${x}px ${y}px, rgb(0 0 0 / 0.3), transparent 70%)`
 
   return (
     <div

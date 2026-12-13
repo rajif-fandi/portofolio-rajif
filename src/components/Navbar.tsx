@@ -43,7 +43,7 @@ export function Navbar() {
 
       <nav
         className={`flex items-center gap-0 rounded-full border px-1 py-1 sm:gap-0.5 sm:px-1.5 sm:py-1.5 backdrop-blur-xl transition-all duration-500 ${
-          scrolled ? 'border-gold-300/15 bg-ink/75 shadow-2xl shadow-black/60' : 'border-gold-300/10 bg-white/[0.02]'
+          scrolled ? 'border-gold-300/15 bg-ink/75 shadow-2xl shadow-black/10' : 'border-gold-300/15 bg-ink/85 shadow-xl shadow-black/5'
         }`}
       >
         {navItems.map((item) => (
