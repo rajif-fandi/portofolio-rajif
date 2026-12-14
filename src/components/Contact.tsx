@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import { AnimatePresence, animate, motion, useInView, useMotionTemplate, useMotionValue, useMotionValueEvent, useScroll, type MotionValue } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
 import { profile } from '../data'
 import { GithubIcon, InstagramIcon } from './ui'
@@ -113,8 +113,23 @@ function Postmark() {
   )
 }
 
-/** Vintage red pillar box. `open` lifts the slot flap. */
-function Postbox({ shown, open, posting }: { shown: boolean; open: boolean; posting: boolean }) {
+/** Vintage red pillar box. `open` lifts the slot flap; `rise` (0–100) pushes a card up out of the slot. */
+function Postbox({
+  shown,
+  open,
+  posting,
+  rise,
+  slotOpacity,
+  slotCard,
+}: {
+  shown: boolean
+  open: boolean
+  posting: boolean
+  rise: MotionValue<number>
+  slotOpacity: MotionValue<number>
+  slotCard: RefObject<HTMLDivElement | null>
+}) {
+  const hidden = useMotionTemplate`${rise}%`
   const red = 'linear-gradient(90deg, #6d120e, #a8251c 14%, #d23a2e 38%, #e2503f 50%, #c3302a 66%, #9a1f18 86%, #5e0f0b)'
   return (
     <motion.div
@@ -163,6 +178,21 @@ function Postbox({ shown, open, posting }: { shown: boolean; open: boolean; post
         <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent_30%)]" />
       </div>
 
+      {/* the card coming up out of the slot: everything below the slot's middle is still inside the box */}
+      <motion.div
+        ref={slotCard}
+        style={{ opacity: slotOpacity }}
+        className="pointer-events-none absolute left-[22%] right-[22%] top-[106px] aspect-[1.45] -translate-y-full overflow-hidden md:top-[114px]"
+      >
+        <motion.div
+          className="h-full w-full rounded-[3px] border border-black/10 shadow-[0_-6px_12px_-6px_rgba(0,0,0,0.3)]"
+          style={{ background: CARD, backgroundImage: grain, y: hidden }}
+        >
+          <div className="mx-[12%] mt-[14%] h-[2px] bg-[#111]/15" />
+          <div className="mx-[12%] mt-[8%] h-[2px] w-1/2 bg-[#111]/10" />
+        </motion.div>
+      </motion.div>
+
       {/* plinth and floor shadow */}
       <div className="relative -mx-3 h-5 rounded-[3px] bg-[linear-gradient(90deg,#1a1a1a,#3d3d3d_50%,#1a1a1a)]" />
       <span className="pointer-events-none absolute -bottom-6 left-1/2 h-8 w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.25),transparent)]" />
@@ -176,33 +206,64 @@ export function Contact() {
   const timers = useRef<number[]>([])
   const stage = useRef<HTMLDivElement>(null)
   const inView = useInView(stage, { margin: '-120px' })
-  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 767px)').matches)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)')
-    const on = () => setNarrow(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  // inside the box: tiny, level with the slot (beside the card on wide screens, above it on phones)
-  const inBox = narrow ? { x: -9, y: -267, scale: 0.18, rotate: -6 } : { x: -233, y: -84, scale: 0.16, rotate: -10 }
+  const card = useRef<HTMLElement>(null)
+  const slotCard = useRef<HTMLDivElement>(null)
 
-  // the card follows the scroll: it slides out of the slot as you scroll down
-  // and back in as you scroll up, every time
+  // The card follows the scroll, both ways, every time:
+  //   0 → RISE   it is pushed up out of the slot (the small card in the postbox)
+  //   RISE → 1   it leaves the box and grows into the full postcard, from exactly where the small one stood
   const { scrollYProgress } = useScroll({ target: stage, offset: ['start 0.85', 'start 0.3'] })
   const posted = useMotionValue(0) // 1 while "Say hello" has posted the card
-  const out = useTransform([scrollYProgress, posted], ([p, q]: number[]) => p * (1 - q))
-  const x = useTransform(out, [0, 1], [inBox.x, 0])
-  const y = useTransform(out, [0, 1], [inBox.y, 0])
-  const scale = useTransform(out, [0, 1], [inBox.scale, 1])
-  const rotate = useTransform(out, [0, 1], [inBox.rotate, -1.2])
-  const opacity = useTransform(out, [0, 0.06, 1], [0, 1, 1])
-  // the flap opens as soon as the card starts to move; the writing appears once the card is fully out
+  const RISE = 0.35
+  const rise = useMotionValue(100)
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const scaleX = useMotionValue(1)
+  const scaleY = useMotionValue(1)
+  const rotate = useMotionValue(0)
+  const shown = useMotionValue(0)
+  const slotOpacity = useMotionValue(0)
+  const ink = useMotionValue(0)
   const [flapOpen, setFlapOpen] = useState(false)
   const [written, setWritten] = useState(false)
-  useMotionValueEvent(out, 'change', (v) => {
-    setFlapOpen(v > 0.01)
-    setWritten(v > 0.92)
-  })
+
+  const place = useCallback(() => {
+    const v = scrollYProgress.get() * (1 - posted.get())
+    const clamp = (n: number) => Math.min(1, Math.max(0, n))
+    const up = clamp(v / RISE)
+    const t = clamp((v - RISE) / (1 - RISE))
+    const fly = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 // ease in and out
+    rise.set((1 - up) * 100)
+    shown.set(v >= RISE ? 1 : 0)
+    slotOpacity.set(v >= RISE ? 0 : 1) // the small card becomes the big one
+    ink.set(clamp((v - 0.85) / 0.15)) // the printed face shows only once the card has landed
+    const a = card.current
+    const c = slotCard.current
+    const st = stage.current
+    if (a && c && st) {
+      const sr = st.getBoundingClientRect()
+      const cr = c.getBoundingClientRect()
+      const sx = cr.width / a.offsetWidth
+      const sy = cr.height / a.offsetHeight
+      x.set((cr.left - sr.left - a.offsetLeft) * (1 - fly))
+      y.set((cr.top - sr.top - a.offsetTop) * (1 - fly))
+      scaleX.set(sx + (1 - sx) * fly)
+      scaleY.set(sy + (1 - sy) * fly)
+      rotate.set(-1.2 * fly)
+    }
+    setFlapOpen(v > 0.005)
+    setWritten(v > 0.95)
+  }, [scrollYProgress, posted, rise, shown, slotOpacity, ink, x, y, scaleX, scaleY, rotate])
+  useMotionValueEvent(scrollYProgress, 'change', place)
+  useMotionValueEvent(posted, 'change', place)
+  useEffect(() => {
+    const raf = requestAnimationFrame(place) // once laid out
+    window.addEventListener('resize', place)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', place)
+    }
+  }, [place])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const copy = async () => {
@@ -239,17 +300,18 @@ export function Contact() {
       </p>
 
       <div ref={stage} className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[210px_1fr] lg:gap-16">
-        <Postbox shown={inView} open={flapOpen} posting={sending} />
+        <Postbox shown={inView} open={flapOpen} posting={sending} rise={rise} slotOpacity={slotOpacity} slotCard={slotCard} />
 
         {/* the postcard, which comes out of the slot */}
         <motion.article
+          ref={card}
           initial="hidden"
           // the note, stamp and address are written each time the card comes all the way out
           animate={written ? 'shown' : 'hidden'}
-          className={`relative overflow-hidden rounded-[6px] border border-black/10 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)] ${narrow ? 'origin-top' : 'origin-left'}`}
-          style={{ background: CARD, backgroundImage: grain, x, y, scale, rotate, opacity }}
+          className="relative z-20 overflow-hidden rounded-[6px] border border-black/10 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)]"
+          style={{ background: CARD, backgroundImage: grain, x, y, scaleX, scaleY, rotate, opacity: shown, transformOrigin: '0 0' }}
         >
-          <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_1px_1fr] md:gap-10 md:px-12 md:py-12">
+          <motion.div style={{ opacity: ink }} className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_1px_1fr] md:gap-10 md:px-12 md:py-12">
             {/* message side */}
             <div className="flex flex-col">
               <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#111]/45">Post card · Project Library</p>
@@ -349,7 +411,7 @@ export function Contact() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </motion.article>
 
         <AnimatePresence>
