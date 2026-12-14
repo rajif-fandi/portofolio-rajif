@@ -79,12 +79,6 @@ function CoverFace() {
         <span className="mt-5 block h-px w-10 opacity-60" style={{ background: INK }} />
         <span className="mt-5 font-display text-4xl font-semibold leading-none md:text-6xl">Experience</span>
         <span className="mt-3 font-display text-lg italic opacity-80 md:text-xl">Where I&apos;ve contributed</span>
-        <span
-          className="mt-6 flex h-12 w-12 items-center justify-center rounded-full border font-display text-lg italic"
-          style={{ borderColor: INK }}
-        >
-          RF
-        </span>
         <span className="absolute bottom-7 text-[9px] uppercase tracking-[0.35em] opacity-70 md:bottom-10">Project Library · Vol. II</span>
       </div>
       <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.14),transparent_35%,transparent_70%,rgba(0,0,0,0.16))]" />

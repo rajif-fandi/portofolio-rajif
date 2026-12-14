@@ -167,10 +167,6 @@ function Postbox({
           <p className="mt-0.5 font-display text-base italic leading-tight text-[#111] md:text-lg">Project Library</p>
           <p className="mt-0.5 whitespace-nowrap font-mono text-[7px] uppercase tracking-[0.15em] text-[#111]/50 md:tracking-[0.2em]">Collection: anytime</p>
         </div>
-        {/* embossed monogram */}
-        <div className="mx-auto mt-5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#5e0f0b]/50 font-display text-lg italic text-[#5e0f0b] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] md:h-12 md:w-12">
-          RF
-        </div>
         {/* door with keyhole */}
         <div className="absolute inset-x-6 bottom-5 top-[70%] md:bottom-6 md:top-[64%] rounded-[4px] border-2 border-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
           <span className="absolute left-1/2 top-3 h-3 w-2 -translate-x-1/2 rounded-full bg-[#1c0605]" />
