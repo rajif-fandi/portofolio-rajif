@@ -5,10 +5,10 @@ import { profile } from '../data'
 import { GithubIcon, InstagramIcon } from './ui'
 
 /* ------------------------------------------------------------------ */
-/* Contact, as a postcard from the Project Library: a handwritten note */
-/* on the left, typed address lines on the right, a stamp and a        */
-/* postmark. "Say hello" slips the card into an envelope and opens     */
-/* your mail app.                                                      */
+/* Contact: an old red postbox. When it comes into view its slot flap  */
+/* lifts and a postcard slides out of it: a handwritten note, typed    */
+/* address lines, a stamp and a postmark. "Say hello" posts the card   */
+/* back through the slot and opens your mail app.                      */
 /* ------------------------------------------------------------------ */
 
 const CARD = '#fbf6ea'
@@ -113,12 +113,80 @@ function Postmark() {
   )
 }
 
+/** Vintage red pillar box. `open` lifts the slot flap. */
+function Postbox({ open, posting }: { open: boolean; posting: boolean }) {
+  const red = 'linear-gradient(90deg, #6d120e, #a8251c 14%, #d23a2e 38%, #e2503f 50%, #c3302a 66%, #9a1f18 86%, #5e0f0b)'
+  return (
+    <motion.div
+      className="relative z-10 mx-auto w-[170px] md:w-[210px]"
+      initial={{ opacity: 0, y: 40 }}
+      animate={open ? { opacity: 1, y: 0, rotate: posting ? [0, -2, 2, -1, 0] : 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.7, ease }}
+      aria-hidden
+    >
+      {/* domed cap */}
+      <div className="relative h-14 rounded-t-[110px] md:h-16" style={{ background: red }}>
+        <span className="absolute left-1/2 top-2 h-4 w-4 -translate-x-1/2 rounded-full bg-[#e2503f] shadow-[inset_-2px_-2px_3px_rgba(0,0,0,0.35)]" />
+        <span className="pointer-events-none absolute inset-0 rounded-t-[110px] bg-[radial-gradient(ellipse_at_40%_20%,rgba(255,255,255,0.28),transparent_55%)]" />
+      </div>
+      {/* rim */}
+      <div className="relative -mx-2 h-3.5 rounded-[3px] shadow-[0_4px_6px_-2px_rgba(0,0,0,0.4)]" style={{ background: red }} />
+
+      {/* body */}
+      <div className="relative h-[270px] overflow-hidden md:h-[330px]" style={{ background: red }}>
+        {/* letter slot, with its flap */}
+        <div
+          className="relative mx-auto mt-6 h-6 w-[72%] rounded-[3px] bg-[#1c0605] shadow-[inset_0_3px_6px_rgba(0,0,0,0.8),0_1px_0_rgba(255,255,255,0.25)]"
+          style={{ perspective: 300 }}
+        >
+          <motion.span
+            className="absolute -inset-x-1 -top-1 h-5 origin-top rounded-[3px] shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
+            style={{ background: red }}
+            animate={{ rotateX: open || posting ? -72 : 0 }}
+            transition={{ duration: 0.45, delay: open && !posting ? 0.35 : 0, ease }}
+          />
+        </div>
+        {/* collection plate */}
+        <div className="mx-auto mt-6 w-[72%] rounded-[3px] border-2 border-[#5e0f0b]/50 bg-[#f6efdf] px-2 py-2 text-center shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)]">
+          <p className="whitespace-nowrap font-mono text-[7px] uppercase tracking-[0.15em] text-[#111]/60 md:text-[8px] md:tracking-[0.25em]">Letters · Postcards</p>
+          <p className="mt-0.5 font-display text-base italic leading-tight text-[#111] md:text-lg">Project Library</p>
+          <p className="mt-0.5 whitespace-nowrap font-mono text-[7px] uppercase tracking-[0.15em] text-[#111]/50 md:tracking-[0.2em]">Collection: anytime</p>
+        </div>
+        {/* embossed monogram */}
+        <div className="mx-auto mt-5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#5e0f0b]/50 font-display text-lg italic text-[#5e0f0b] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] md:h-12 md:w-12">
+          RF
+        </div>
+        {/* door with keyhole */}
+        <div className="absolute inset-x-6 bottom-5 top-[70%] md:bottom-6 md:top-[64%] rounded-[4px] border-2 border-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+          <span className="absolute left-1/2 top-3 h-3 w-2 -translate-x-1/2 rounded-full bg-[#1c0605]" />
+        </div>
+        <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent_30%)]" />
+      </div>
+
+      {/* plinth and floor shadow */}
+      <div className="relative -mx-3 h-5 rounded-[3px] bg-[linear-gradient(90deg,#1a1a1a,#3d3d3d_50%,#1a1a1a)]" />
+      <span className="pointer-events-none absolute -bottom-6 left-1/2 h-8 w-[150%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.25),transparent)]" />
+    </motion.div>
+  )
+}
+
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const [sending, setSending] = useState(false)
   const timers = useRef<number[]>([])
-  const card = useRef<HTMLElement>(null)
-  const inView = useInView(card, { once: true, margin: '-120px' })
+  const stage = useRef<HTMLDivElement>(null)
+  const inView = useInView(stage, { once: true, margin: '-160px' })
+  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 767px)').matches)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const on = () => setNarrow(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  // inside the box: tiny, level with the slot (beside the card on wide screens, above it on phones)
+  const inBox = narrow
+    ? { opacity: 0, x: -9, y: -267, scale: 0.18, rotate: -6 }
+    : { opacity: 0, x: -233, y: -84, scale: 0.16, rotate: -10 }
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const copy = async () => {
@@ -131,7 +199,7 @@ export function Contact() {
     }
   }
 
-  // the card goes into its envelope first, then the mail app opens
+  // the card is posted back through the slot first, then the mail app opens
   const sayHello = (e: React.MouseEvent) => {
     e.preventDefault()
     if (sending) return
@@ -148,19 +216,27 @@ export function Contact() {
         Contact
       </p>
 
-      <div className="relative mx-auto max-w-5xl" style={{ perspective: 1800 }}>
-        {/* the postcard */}
+      <div ref={stage} className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[210px_1fr] lg:gap-16">
+        <Postbox open={inView} posting={sending} />
+
+        {/* the postcard, which comes out of the slot */}
         <motion.article
-          ref={card}
           initial="hidden"
-          // after saying hello the card comes back out of the envelope
+          // after saying hello the card is posted, then slides back out
           animate={sending ? 'sending' : inView ? 'shown' : 'hidden'}
           variants={{
-            hidden: { opacity: 0, y: 90, scale: 1, rotate: -9, rotateX: 18 },
-            shown: { opacity: 1, y: 0, scale: 1, rotate: -1.2, rotateX: 0, transition: { type: 'spring', stiffness: 70, damping: 16 } },
-            sending: { opacity: 0, y: 170, scale: 0.42, rotate: 0, rotateX: 0, transition: { duration: 0.75, ease } },
+            hidden: inBox,
+            shown: {
+              opacity: 1,
+              x: 0,
+              y: 0,
+              scale: 1,
+              rotate: -1.2,
+              transition: { delay: 0.7, type: 'spring', stiffness: 60, damping: 15, opacity: { delay: 0.7, duration: 0.2 } },
+            },
+            sending: { ...inBox, transition: { duration: 0.7, ease: [0.55, 0, 0.75, 0.2], opacity: { delay: 0.55, duration: 0.15 } } },
           }}
-          className="relative overflow-hidden rounded-[6px] border border-black/10 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)]"
+          className={`relative overflow-hidden rounded-[6px] border border-black/10 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)] ${narrow ? 'origin-top' : 'origin-left'}`}
           style={{ background: CARD, backgroundImage: grain }}
         >
           <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_1px_1fr] md:gap-10 md:px-12 md:py-12">
@@ -266,32 +342,16 @@ export function Contact() {
           </div>
         </motion.article>
 
-        {/* envelope: appears when you say hello, takes the card, and seals */}
         <AnimatePresence>
           {sending && (
-            <motion.div
-              className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-[min(440px,86%)] -translate-y-1/2"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: 0.4 } }}
-              exit={{ opacity: 0, y: -30, transition: { duration: 0.4 } }}
-              style={{ perspective: 900 }}
+            <motion.p
+              className="pointer-events-none absolute inset-x-0 -bottom-10 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#111]/55"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
             >
-              <div className="relative aspect-[1.6] rounded-[6px] border border-black/10 shadow-[0_30px_50px_-30px_rgba(0,0,0,0.5)]" style={{ background: '#efe4cc', backgroundImage: grain }}>
-                {/* side folds */}
-                <span className="absolute inset-0 [clip-path:polygon(0_0,50%_55%,0_100%)] bg-black/[0.04]" />
-                <span className="absolute inset-0 [clip-path:polygon(100%_0,50%_55%,100%_100%)] bg-black/[0.04]" />
-                <span className="absolute inset-0 [clip-path:polygon(0_100%,50%_48%,100%_100%)] bg-black/[0.06]" />
-                <p className="absolute inset-x-0 bottom-5 text-center font-hand text-2xl text-[#111]/70">to {profile.email}</p>
-                {/* flap closes over the top */}
-                <motion.span
-                  className="absolute inset-x-0 top-0 h-[58%] origin-top [clip-path:polygon(0_0,100%_0,50%_100%)]"
-                  style={{ background: '#e6d8bb' }}
-                  initial={{ rotateX: 180 }}
-                  animate={{ rotateX: 0, transition: { delay: 0.75, duration: 0.45, ease } }}
-                />
-              </div>
-              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#111]/55">Opening your mail app…</p>
-            </motion.div>
+              Posted — opening your mail app…
+            </motion.p>
           )}
         </AnimatePresence>
       </div>
