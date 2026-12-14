@@ -101,10 +101,16 @@ function Drawer({
       resumeAt = performance.now() + 2500
       wrap()
     }
-    const enter = (e: PointerEvent) => e.pointerType === 'mouse' && (hovering = true)
+    // pause only while the mouse is on a tool card, not anywhere in the drawer
+    const over = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      const onCard = !!(e.target as Element).closest('[data-tool-card]')
+      if (hovering && !onCard) resumeAt = performance.now() + 600
+      hovering = onCard
+    }
     const leave = () => {
+      if (hovering) resumeAt = performance.now() + 600
       hovering = false
-      resumeAt = performance.now() + 600
     }
     const down = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return
@@ -124,7 +130,7 @@ function Drawer({
       wrap()
     }
     el.addEventListener('scroll', onScroll, { passive: true })
-    el.addEventListener('pointerenter', enter)
+    el.addEventListener('pointerover', over)
     el.addEventListener('pointerleave', leave)
     el.addEventListener('pointerdown', down)
     el.addEventListener('pointermove', move)
@@ -133,7 +139,7 @@ function Drawer({
     return () => {
       cancelAnimationFrame(raf)
       el.removeEventListener('scroll', onScroll)
-      el.removeEventListener('pointerenter', enter)
+      el.removeEventListener('pointerover', over)
       el.removeEventListener('pointerleave', leave)
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)
@@ -148,13 +154,14 @@ function Drawer({
       <div className="relative overflow-hidden rounded-[6px] bg-[#d8cfbc] shadow-[inset_0_10px_18px_-8px_rgba(0,0,0,0.35)] [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
         <div
           ref={track}
-          className="cursor-grab select-none overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="cursor-grab select-none overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <div className="flex w-max gap-2.5 px-2 pt-10">
             {[...half, ...half].map((t, i) => (
               <div
                 key={i}
                 aria-hidden={i >= half.length || undefined}
+                data-tool-card
                 // this slot never moves, so the pointer stays "on" the card while it rises (no bouncing at its bottom edge)
                 className="group/card relative h-[118px] w-[112px] shrink-0"
               >
