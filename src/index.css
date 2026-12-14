@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", cursive;
 
   --color-ink: #faf8f3; /* page background: warm off-white */
   --color-surface: #f1ede5; /* cards */
