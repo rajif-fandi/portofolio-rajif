@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { Check, Copy } from 'lucide-react'
 import { profile } from '../data'
 import { GithubIcon, InstagramIcon } from './ui'
 
 /* ------------------------------------------------------------------ */
-/* Contact: an old red postbox. When it comes into view its slot flap  */
-/* lifts and a postcard slides out of it: a handwritten note, typed    */
+/* Contact: an old red postbox. As you scroll to it its slot flap lifts */
+/* and a postcard slides out of it (and back in as you scroll up): a handwritten note, typed    */
 /* address lines, a stamp and a postmark. "Say hello" posts the card   */
 /* back through the slot and opens your mail app.                      */
 /* ------------------------------------------------------------------ */
@@ -57,7 +57,7 @@ function Stamp() {
       }}
       variants={{
         hidden: { opacity: 0, rotate: 14, y: -30, scale: 1.2 },
-        shown: { opacity: 1, rotate: 4, y: 0, scale: 1, transition: { delay: 1.6, type: 'spring', stiffness: 260, damping: 18 } },
+        shown: { opacity: 1, rotate: 4, y: 0, scale: 1, transition: { delay: 1.1, type: 'spring', stiffness: 260, damping: 18 } },
       }}
     >
       <div className="relative flex h-full flex-col items-center justify-between overflow-hidden bg-[#1f3a33] py-2 text-[#f1ede4]">
@@ -78,7 +78,7 @@ function Postmark() {
       className="pointer-events-none absolute -left-24 top-3 w-[170px] text-[#111] mix-blend-multiply md:-left-28 md:w-[190px]"
       variants={{
         hidden: { opacity: 0, scale: 1.7, rotate: -18 },
-        shown: { opacity: 0.62, scale: 1, rotate: -8, transition: { delay: 2.1, type: 'spring', stiffness: 420, damping: 16 } },
+        shown: { opacity: 0.62, scale: 1, rotate: -8, transition: { delay: 1.6, type: 'spring', stiffness: 420, damping: 16 } },
       }}
     >
       <defs>
@@ -114,13 +114,13 @@ function Postmark() {
 }
 
 /** Vintage red pillar box. `open` lifts the slot flap. */
-function Postbox({ open, posting }: { open: boolean; posting: boolean }) {
+function Postbox({ shown, open, posting }: { shown: boolean; open: boolean; posting: boolean }) {
   const red = 'linear-gradient(90deg, #6d120e, #a8251c 14%, #d23a2e 38%, #e2503f 50%, #c3302a 66%, #9a1f18 86%, #5e0f0b)'
   return (
     <motion.div
       className="relative z-10 mx-auto w-[170px] md:w-[210px]"
       initial={{ opacity: 0, y: 40 }}
-      animate={open ? { opacity: 1, y: 0, rotate: posting ? [0, -2, 2, -1, 0] : 0 } : { opacity: 0, y: 40 }}
+      animate={shown ? { opacity: 1, y: 0, rotate: posting ? [0, -2, 2, -1, 0] : 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.7, ease }}
       aria-hidden
     >
@@ -143,7 +143,7 @@ function Postbox({ open, posting }: { open: boolean; posting: boolean }) {
             className="absolute -inset-x-1 -top-1 h-5 origin-top rounded-[3px] shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
             style={{ background: red }}
             animate={{ rotateX: open || posting ? -72 : 0 }}
-            transition={{ duration: 0.45, delay: open && !posting ? 0.35 : 0, ease }}
+            transition={{ duration: 0.35, ease }}
           />
         </div>
         {/* collection plate */}
@@ -175,7 +175,7 @@ export function Contact() {
   const [sending, setSending] = useState(false)
   const timers = useRef<number[]>([])
   const stage = useRef<HTMLDivElement>(null)
-  const inView = useInView(stage, { once: true, margin: '-160px' })
+  const inView = useInView(stage, { margin: '-120px' })
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)')
@@ -184,9 +184,25 @@ export function Contact() {
     return () => mq.removeEventListener('change', on)
   }, [])
   // inside the box: tiny, level with the slot (beside the card on wide screens, above it on phones)
-  const inBox = narrow
-    ? { opacity: 0, x: -9, y: -267, scale: 0.18, rotate: -6 }
-    : { opacity: 0, x: -233, y: -84, scale: 0.16, rotate: -10 }
+  const inBox = narrow ? { x: -9, y: -267, scale: 0.18, rotate: -6 } : { x: -233, y: -84, scale: 0.16, rotate: -10 }
+
+  // the card follows the scroll: it slides out of the slot as you scroll down
+  // and back in as you scroll up, every time
+  const { scrollYProgress } = useScroll({ target: stage, offset: ['start 0.85', 'start 0.3'] })
+  const posted = useMotionValue(0) // 1 while "Say hello" has posted the card
+  const out = useTransform([scrollYProgress, posted], ([p, q]: number[]) => p * (1 - q))
+  const x = useTransform(out, [0, 1], [inBox.x, 0])
+  const y = useTransform(out, [0, 1], [inBox.y, 0])
+  const scale = useTransform(out, [0, 1], [inBox.scale, 1])
+  const rotate = useTransform(out, [0, 1], [inBox.rotate, -1.2])
+  const opacity = useTransform(out, [0, 0.06, 1], [0, 1, 1])
+  // the flap opens as soon as the card starts to move; the writing appears once the card is fully out
+  const [flapOpen, setFlapOpen] = useState(false)
+  const [written, setWritten] = useState(false)
+  useMotionValueEvent(out, 'change', (v) => {
+    setFlapOpen(v > 0.01)
+    setWritten(v > 0.92)
+  })
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const copy = async () => {
@@ -204,8 +220,14 @@ export function Contact() {
     e.preventDefault()
     if (sending) return
     setSending(true)
+    animate(posted, 1, { duration: 0.75, ease: [0.55, 0, 0.75, 0.2] })
     timers.current.push(window.setTimeout(() => (window.location.href = `mailto:${profile.email}`), 1400))
-    timers.current.push(window.setTimeout(() => setSending(false), 3200))
+    timers.current.push(
+      window.setTimeout(() => {
+        setSending(false)
+        animate(posted, 0, { type: 'spring', stiffness: 60, damping: 15 })
+      }, 3200),
+    )
   }
 
   return (
@@ -217,27 +239,15 @@ export function Contact() {
       </p>
 
       <div ref={stage} className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[210px_1fr] lg:gap-16">
-        <Postbox open={inView} posting={sending} />
+        <Postbox shown={inView} open={flapOpen} posting={sending} />
 
         {/* the postcard, which comes out of the slot */}
         <motion.article
           initial="hidden"
-          // after saying hello the card is posted, then slides back out
-          animate={sending ? 'sending' : inView ? 'shown' : 'hidden'}
-          variants={{
-            hidden: inBox,
-            shown: {
-              opacity: 1,
-              x: 0,
-              y: 0,
-              scale: 1,
-              rotate: -1.2,
-              transition: { delay: 0.7, type: 'spring', stiffness: 60, damping: 15, opacity: { delay: 0.7, duration: 0.2 } },
-            },
-            sending: { ...inBox, transition: { duration: 0.7, ease: [0.55, 0, 0.75, 0.2], opacity: { delay: 0.55, duration: 0.15 } } },
-          }}
+          // the note, stamp and address are written each time the card comes all the way out
+          animate={written ? 'shown' : 'hidden'}
           className={`relative overflow-hidden rounded-[6px] border border-black/10 shadow-[0_40px_70px_-40px_rgba(0,0,0,0.45)] ${narrow ? 'origin-top' : 'origin-left'}`}
-          style={{ background: CARD, backgroundImage: grain }}
+          style={{ background: CARD, backgroundImage: grain, x, y, scale, rotate, opacity }}
         >
           <div className="grid gap-8 px-6 py-8 md:grid-cols-[1.25fr_1px_1fr] md:gap-10 md:px-12 md:py-12">
             {/* message side */}
@@ -246,13 +256,13 @@ export function Contact() {
               <p className="mt-6 font-hand text-2xl text-[#111]/70">Dear reader,</p>
               <Handwritten
                 text={headline}
-                delay={0.5}
+                delay={0.15}
                 className="mt-2 font-hand text-[2.6rem] font-semibold leading-[1.02] text-[#111] md:text-[3.4rem]"
               />
-              <Handwritten text={note} delay={1.2} className="mt-4 max-w-md font-hand text-2xl leading-snug text-[#111]/75" />
+              <Handwritten text={note} delay={0.7} className="mt-4 max-w-md font-hand text-2xl leading-snug text-[#111]/75" />
               <motion.p
                 className="mt-6 font-hand text-3xl text-[#111]"
-                variants={{ hidden: { opacity: 0, x: -10 }, shown: { opacity: 1, x: 0, transition: { delay: 2.3 } } }}
+                variants={{ hidden: { opacity: 0, x: -10 }, shown: { opacity: 1, x: 0, transition: { delay: 1.6 } } }}
               >
                 — Rajif
               </motion.p>
@@ -301,7 +311,7 @@ export function Contact() {
                     className="grid grid-cols-[52px_1fr] items-end gap-2 border-b border-[#111]/25 py-2.5"
                     variants={{
                       hidden: { clipPath: 'inset(0 100% 0 0)' },
-                      shown: { clipPath: 'inset(0 0% 0 0)', transition: { delay: 0.8 + i * 0.2, duration: 0.6, ease: 'linear' } },
+                      shown: { clipPath: 'inset(0 0% 0 0)', transition: { delay: 0.3 + i * 0.2, duration: 0.6, ease: 'linear' } },
                     }}
                   >
                     <span className="text-[9px] uppercase tracking-[0.2em] text-[#111]/45">{k}</span>
