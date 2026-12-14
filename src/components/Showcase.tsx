@@ -237,9 +237,9 @@ export function Showcase() {
               ['Industry', featured.category.split(' · ')[0]],
               ['Pages', `${featured.pages.length} designed`],
             ].map(([k, v]) => (
-              <div key={k} className="bg-ink p-4">
+              <div key={k} className="bg-[#fffdf6] p-4">
                 <dt className="text-[10px] uppercase tracking-[0.25em] text-muted">{k}</dt>
-                <dd className="mt-1 text-sm text-ivory">{v}</dd>
+                <dd className="mt-1 font-mono text-[13px] text-ivory">{v}</dd>
               </div>
             ))}
           </dl>
