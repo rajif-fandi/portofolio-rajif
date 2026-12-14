@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { featured, featuredApp, profile, projects } from '../data'
 import { Magnetic } from './ui'
+import { RedStamp } from './Archive'
 
 /* ------------------------------------------------------------------ */
 /* Each piece of work is a tape on the shelf: a coloured spine with    */
@@ -599,14 +600,25 @@ export function ShelfHero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="flex items-center justify-between gap-3 text-[9px] uppercase tracking-[0.22em] text-[#111]/70 sm:text-[10px]"
         >
-          <span className="rounded-full border border-black/10 bg-white/70 px-3 py-1.5 backdrop-blur"><span className="hidden sm:inline">The </span>Project Library<span className="hidden sm:inline"> · {pad(N)} books</span></span>
-          <span className="flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-3 py-1.5 backdrop-blur">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#111]/50" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#111]" />
+          {/* a library tag: punched hole, red catalogue rule, typed label */}
+          <span className="relative flex -rotate-1 items-center gap-2 rounded-[3px] border border-black/10 bg-[#fffdf6] py-1.5 pl-2.5 pr-3 font-mono shadow-[0_6px_14px_-10px_rgba(0,0,0,0.45)]">
+            <span className="h-2 w-2 shrink-0 rounded-full border border-black/20 bg-[#efe8d8] shadow-[inset_0_1px_1px_rgba(0,0,0,0.25)]" />
+            <span className="absolute inset-x-2 top-[3px] h-px bg-[#b3362c]/50" />
+            <span>
+              <span className="hidden sm:inline">The </span>Project Library
             </span>
-            Available
+            <span className="hidden text-[#111]/45 sm:inline">· Vol. {pad(N)}</span>
           </span>
+          {/* circulation status, stamped like a library card */}
+          <RedStamp className="rotate-[4deg] !px-2.5 !py-1 text-[9px] sm:text-[10px]">
+            <span className="flex items-center gap-1.5">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#b3362c]/50" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#b3362c]" />
+              </span>
+              Available
+            </span>
+          </RedStamp>
         </motion.div>
 
         {/* name, small screens */}

@@ -28,19 +28,11 @@ export function Navbar() {
 
   return (
     <motion.header
-      className="fixed inset-x-0 top-4 z-40 flex items-center justify-center px-4 md:justify-between md:px-8"
+      className="fixed inset-x-0 top-4 z-40 flex items-center justify-center px-4 md:px-8"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
-      <a
-        href="#home"
-        aria-label="Rajif Fandi — home"
-        className="hidden h-11 w-11 items-center justify-center rounded-full border border-gold-300/30 bg-ink/60 font-display text-lg italic text-gold-200 backdrop-blur-xl transition-colors hover:bg-gold-300 hover:text-ink md:flex"
-      >
-        RF
-      </a>
-
       <nav
         className={`flex items-center gap-0 rounded-full border px-1 py-1 sm:gap-0.5 sm:px-1.5 sm:py-1.5 backdrop-blur-xl transition-all duration-500 ${
           scrolled ? 'border-gold-300/15 bg-ink/75 shadow-2xl shadow-black/10' : 'border-gold-300/15 bg-ink/85 shadow-xl shadow-black/5'
@@ -65,8 +57,6 @@ export function Navbar() {
           </a>
         ))}
       </nav>
-
-      <span className="hidden w-11 md:block" />
     </motion.header>
   )
 }
