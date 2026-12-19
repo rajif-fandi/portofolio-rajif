@@ -581,7 +581,11 @@ export function ShelfHero() {
     return () => document.removeEventListener('click', onClick)
   }, [select])
 
-  const closeBook = useCallback(() => setReading(null), [])
+  const closeBook = useCallback(() => {
+    setReading(null)
+    // back on the shelf while the blurred backdrop still covers it, so it never pops in afterwards
+    window.setTimeout(() => (sim.current.reading = -1), 650)
+  }, [])
 
   const [first, ...rest] = profile.name.split(' ')
   const cur = selected >= 0 ? tapes[selected] : null
@@ -752,8 +756,8 @@ export function ShelfHero() {
           </motion.div>
         </div>
 
-        {/* active title */}
-        <div className="relative mt-2 flex flex-col items-center text-center">
+        {/* active title; above the stage, whose box reaches down over the arrows */}
+        <div className="relative z-20 mt-2 flex flex-col items-center text-center">
           <div className="flex items-center gap-4" data-shelf-keep>
             <button
               onClick={() => step(-1)}
